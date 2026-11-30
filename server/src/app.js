@@ -2,13 +2,17 @@ const express = require('express');
 const cors = require('cors');
 const pool = require('./config/db');
 
+/*const categoryRoutes = require('./routes/categoryRoutes');
+const announcementRoutes = require('./routes/announcementRoutes');
+const serviceRoutes = require('./routes/serviceRoutes');*/
+const authRoutes = require('./routes/authRoutes');
+const errorHandler = require('./middleware/errorHandler');
+
 const app = express();
 
-// Middleware
-app.use(cors());           // allows the React app to call this API
-app.use(express.json());   // lets Express read JSON from request bodies
+app.use(cors());
+app.use(express.json());
 
-// Health-check route
 app.get('/api/health', async (req, res) => {
   try {
     await pool.query('SELECT 1');
@@ -17,5 +21,12 @@ app.get('/api/health', async (req, res) => {
     res.status(500).json({ status: 'error', database: 'not connected' });
   }
 });
+
+/*app.use('/api/categories', categoryRoutes);
+app.use('/api/announcements', announcementRoutes);
+app.use('/api/services', serviceRoutes);*/
+app.use('/api/auth', authRoutes);
+
+app.use(errorHandler);
 
 module.exports = app;
