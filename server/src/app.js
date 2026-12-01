@@ -2,10 +2,11 @@ const express = require('express');
 const cors = require('cors');
 const pool = require('./config/db');
 
-/*const categoryRoutes = require('./routes/categoryRoutes');
+const categoryRoutes = require('./routes/categoryRoutes');
 const announcementRoutes = require('./routes/announcementRoutes');
-const serviceRoutes = require('./routes/serviceRoutes');*/
+const serviceRoutes = require('./routes/serviceRoutes');
 const authRoutes = require('./routes/authRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 const errorHandler = require('./middleware/errorHandler');
 
 const app = express();
@@ -22,10 +23,11 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-/*app.use('/api/categories', categoryRoutes);
+app.use('/api/categories', categoryRoutes);
 app.use('/api/announcements', announcementRoutes);
-app.use('/api/services', serviceRoutes);*/
+app.use('/api/services', serviceRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use(errorHandler);
 
