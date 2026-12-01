@@ -22,3 +22,17 @@ button, .btn { background: #1f4e78; color: #fff; border: none; cursor: pointer; 
 .links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 16px; }
 .disclaimer, .footer { color: #555; font-size: 0.85rem; }
 .footer { text-align: center; padding: 20px 16px; border-top: 1px solid #ddd; margin-top: 24px; }
+
+
+
+.form-box { max-width: 400px; margin: 40px auto; background: #fff; padding: 20px; border: 1px solid #e0e0e0; border-radius: 8px; }
+form label { display: block; margin: 10px 0 4px; font-weight: bold; font-size: 0.9rem; }
+form input[type="text"], form input[type="email"], form input[type="password"], form textarea, form select { width: 100%; }
+textarea { padding: 10px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
+label.check { display: flex; align-items: center; gap: 8px; font-weight: normal; }
+label.check input { width: auto; }
+.admin-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+button.secondary { background: #777; }
+button.danger { background: #b00020; }
+.success { color: #1b7a34; }
